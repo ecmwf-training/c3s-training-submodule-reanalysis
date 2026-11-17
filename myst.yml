@@ -34,6 +34,7 @@ project:
     - file: reanalysis-carra2-seaice.ipynb
       title: CARRA2 sea ice area fraction
     - file: reanalysis-carra2-temperature-forecast.ipynb
+    - file: reanalysis-carra2-subdomain.ipynb
 site:
   options:
     folders: true
