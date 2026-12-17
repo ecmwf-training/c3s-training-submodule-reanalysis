@@ -18,6 +18,11 @@ on:
 
 jobs:
   notebook-qa:
+    # The QA summary comment on pull requests needs pull-requests: write
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: write
     uses: ecmwf-training/reusable-workflows/.github/workflows/notebook-qa.yml@72e5aa7dfb036fca6e49b5f8a8115dfa72c17b60 # v1.3
     with:
       notebooks: ${{ inputs.notebooks || '' }}
