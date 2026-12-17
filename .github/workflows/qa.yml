@@ -18,7 +18,7 @@ on:
 
 jobs:
   notebook-qa:
-    uses: ecmwf-training/reusable-workflows/.github/workflows/notebook-qa.yml@main
+    uses: ecmwf-training/reusable-workflows/.github/workflows/notebook-qa.yml@93f2c4bf50ccde8ed83bdf3d0cc5aa064622c7d8 # v1.2
     with:
       notebooks: ${{ inputs.notebooks || '' }}
     secrets:
