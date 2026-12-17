@@ -23,8 +23,10 @@ jobs:
       contents: read
       actions: read
       pull-requests: write
-    uses: ecmwf-training/reusable-workflows/.github/workflows/notebook-qa.yml@72e5aa7dfb036fca6e49b5f8a8115dfa72c17b60 # v1.3
+    uses: ecmwf-training/reusable-workflows/.github/workflows/notebook-qa.yml@aad48031aa9452d48db70362657b57bf95d1094b # v1.4
     with:
+      # Use the environment's CDSAPI_KEY on main/develop; pull request runs are not allowed to use it
+      environment: ${{ github.event_name != 'pull_request' && 'main-and-develop' || '' }}
       notebooks: ${{ inputs.notebooks || '' }}
     secrets:
       CDSAPI_KEY: ${{ secrets.CDSAPI_KEY }}
